@@ -8,6 +8,8 @@ on:
     branches: [master]
     paths:
       - "jira/**"
+      - "!jira/docs/**"
+      - "!jira/README.md"
       - ".github/workflows/jira.yml"
   workflow_dispatch:
 

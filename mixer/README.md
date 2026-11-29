@@ -1,5 +1,7 @@
 # Audio Mixer (`com.anakilivo.streamdock.mixer`)
 
+![Как это работает](docs/demo.gif)
+
 Микшер звука и микрофонов для AJAZZ AKP05E Pro (и других Stream Dock с крутилками).
 
 | Действие | Где | Управление |

@@ -27,8 +27,23 @@
   <id>.sdPlugin/   то, что устанавливается в Stream Dock (manifest.json, код, картинки)
   native/          нативные помощники, если нужны
   scripts/         сборка и установка
+  docs/demo.gif    гифка для README (генерируется, см. ниже)
   README.md
 ```
+
+## Гифки для README
+
+`demo/` рисует гифку каждого плагина его же `render.js` на макете устройства: сценарий (повороты,
+нажатия, подписи) — в `demo/<папка>.js`. После изменений в картинках плагина пересоберите:
+
+```sh
+(cd demo && npm install)
+node demo            # все плагины → <папка>/docs/demo.gif
+node demo mixer      # один плагин
+DEMO_PNG=/tmp/frames node demo mixer   # плюс кадры в PNG для проверки
+```
+
+Изменения только в `docs/` и `README.md` плагина релиз не запускают.
 
 ## Полезное про Stream Dock
 

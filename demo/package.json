@@ -1,0 +1,9 @@
+{
+  "name": "streamdock-plugin-demos",
+  "private": true,
+  "description": "Гифки для README плагинов: node demo <plugin>",
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "gifenc": "^1.0.3"
+  }
+}

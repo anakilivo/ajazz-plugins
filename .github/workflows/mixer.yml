@@ -9,6 +9,8 @@ on:
     branches: [master]
     paths:
       - "mixer/**"
+      - "!mixer/docs/**"
+      - "!mixer/README.md"
       - ".github/workflows/mixer.yml"
   workflow_dispatch:
 

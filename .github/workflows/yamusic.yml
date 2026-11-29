@@ -8,6 +8,8 @@ on:
     branches: [master]
     paths:
       - "yamusic/**"
+      - "!yamusic/docs/**"
+      - "!yamusic/README.md"
       - ".github/workflows/yamusic.yml"
   workflow_dispatch:
 

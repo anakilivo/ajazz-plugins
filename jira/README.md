@@ -1,5 +1,7 @@
 # Jira (`com.anakilivo.streamdock.jira`)
 
+![Как это работает](docs/demo.gif)
+
 Ваши тикеты в текущем спринте Jira Cloud на клавише и крутилке Stream Dock.
 Один архив для macOS и Windows — нативного кода нет.
 

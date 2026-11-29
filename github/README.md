@@ -1,5 +1,7 @@
 # GitHub (`com.anakilivo.streamdock.github`)
 
+![Как это работает](docs/demo.gif)
+
 Pull request'ы GitHub на клавишах и крутилке Stream Dock. Один архив для macOS и Windows — нативного кода нет.
 
 | Действие | Где | Что показывает / делает |
