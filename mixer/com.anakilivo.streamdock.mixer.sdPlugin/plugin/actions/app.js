@@ -1,8 +1,10 @@
 "use strict";
 
-// Громкость отдельного приложения на крутилке: поворот — громкость, нажатие — mute.
+// Громкость отдельного приложения.
+//  - Крутилка: поворот — громкость, нажатие — mute.
+//  - Клавиша (mute-app): нажатие — mute, на клавише громкость и состояние.
 // Настройки: app (bundle id), appName (имя на случай, если приложение не запущено),
-// step (шаг в %), label (своё имя на полосе).
+// step (шаг в %, только крутилка), label (своё имя).
 // Уровень хранится не в настройках действия, а в audio.appLevels: одно приложение
 // может стоять на нескольких крутилках/профилях, и все они показывают одно значение.
 
@@ -10,17 +12,18 @@ const render = require("../render");
 const { createPressGuard, handlePiMessage, paint, forget } = require("./common");
 
 const UUID = "com.anakilivo.streamdock.mixer.app";
+const KEY_UUID = "com.anakilivo.streamdock.mixer.mute-app";
 const DEFAULTS = { app: "", appName: "", step: 2, label: "" };
 
 module.exports = function registerApp(sd, audio) {
-  const contexts = new Map();
+  const contexts = new Map(); // context -> { ...settings, onKey }
   const isPress = createPressGuard();
 
   function draw(context) {
     const settings = contexts.get(context);
     const running = audio.findApp(settings.app);
     const level = audio.appLevel(settings.app);
-    paint(sd, audio, context, render.app({
+    paint(sd, audio, context, (settings.onKey ? render.appKey : render.app)({
       name: settings.label || running?.name || settings.appName || "Приложение",
       icon: running?.icon,
       volume: level.volume,
@@ -32,9 +35,11 @@ module.exports = function registerApp(sd, audio) {
 
   audio.on("change", () => contexts.forEach((_, c) => draw(c)));
 
-  function setSettings({ context, payload }) {
-    contexts.set(context, { ...DEFAULTS, ...payload.settings });
-    draw(context);
+  function setSettings(onKey) {
+    return ({ context, payload }) => {
+      contexts.set(context, { ...DEFAULTS, ...payload.settings, onKey });
+      draw(context);
+    };
   }
 
   async function rotate(context, ticks) {
@@ -58,13 +63,15 @@ module.exports = function registerApp(sd, audio) {
     await audio.setAppLevel(settings.app, { muted: !level.muted, name: settings.appName });
   }
 
+  function willDisappear({ context }) {
+    contexts.delete(context);
+    forget(context);
+  }
+
   sd.register(UUID, {
-    willAppear: setSettings,
-    didReceiveSettings: setSettings,
-    willDisappear: ({ context }) => {
-      contexts.delete(context);
-      forget(context);
-    },
+    willAppear: setSettings(false),
+    didReceiveSettings: setSettings(false),
+    willDisappear,
     dialRotate: ({ context, payload }) => {
       // При нажатии крутилки AKP05E Pro присылает ещё и «поворот» с pressed: true — это не поворот.
       if (payload?.pressed) return;
@@ -73,5 +80,13 @@ module.exports = function registerApp(sd, audio) {
     dialDown: press,
     keyDown: press,
     sendToPlugin: (msg) => handlePiMessage(sd, audio, UUID, msg),
+  });
+
+  sd.register(KEY_UUID, {
+    willAppear: setSettings(true),
+    didReceiveSettings: setSettings(true),
+    willDisappear,
+    keyDown: press,
+    sendToPlugin: (msg) => handlePiMessage(sd, audio, KEY_UUID, msg),
   });
 };

@@ -1,17 +1,20 @@
 "use strict";
 
-// Канал микшера на крутилке: поворот — громкость, нажатие — mute.
+// Канал микшера.
+//  - Крутилка: поворот — громкость, нажатие — mute.
+//  - Клавиша (mute-channel): нажатие — mute, на клавише громкость и состояние.
 // Настройки: scope ("output" | "input"), device (UID или "" = системное по умолчанию),
-// step (шаг в %), label (своё имя на полосе).
+// step (шаг в %, только крутилка), label (своё имя).
 
 const render = require("../render");
 const { createPressGuard, handlePiMessage, paint, forget } = require("./common");
 
 const UUID = "com.anakilivo.streamdock.mixer.channel";
+const KEY_UUID = "com.anakilivo.streamdock.mixer.mute-channel";
 const DEFAULTS = { scope: "output", device: "", step: 2, label: "" };
 
 module.exports = function registerChannel(sd, audio) {
-  const contexts = new Map();
+  const contexts = new Map(); // context -> { ...settings, onKey }
   // Для устройств без аппаратного mute глушим через громкость 0 и помним прежнюю.
   const softMuted = new Map();
   const isPress = createPressGuard();
@@ -26,7 +29,7 @@ module.exports = function registerChannel(sd, audio) {
     const device = resolve(settings);
     const ch = device?.[settings.scope];
     const key = device && `${device.uid}/${settings.scope}`;
-    paint(sd, audio, context, render.channel({
+    paint(sd, audio, context, (settings.onKey ? render.channelKey : render.channel)({
       scope: settings.scope,
       name: settings.label || device?.name || "Устройство отключено",
       volume: ch?.volume ?? null,
@@ -37,9 +40,11 @@ module.exports = function registerChannel(sd, audio) {
 
   audio.on("change", () => contexts.forEach((_, c) => draw(c)));
 
-  function setSettings({ context, payload }) {
-    contexts.set(context, { ...DEFAULTS, ...payload.settings });
-    draw(context);
+  function setSettings(onKey) {
+    return ({ context, payload }) => {
+      contexts.set(context, { ...DEFAULTS, ...payload.settings, onKey });
+      draw(context);
+    };
   }
 
   async function rotate(context, ticks) {
@@ -89,13 +94,15 @@ module.exports = function registerChannel(sd, audio) {
     }
   }
 
+  function willDisappear({ context }) {
+    contexts.delete(context);
+    forget(context);
+  }
+
   sd.register(UUID, {
-    willAppear: setSettings,
-    didReceiveSettings: setSettings,
-    willDisappear: ({ context }) => {
-      contexts.delete(context);
-      forget(context);
-    },
+    willAppear: setSettings(false),
+    didReceiveSettings: setSettings(false),
+    willDisappear,
     dialRotate: ({ context, payload }) => {
       // При нажатии крутилки AKP05E Pro присылает ещё и «поворот» с pressed: true — это не поворот.
       if (payload?.pressed) return;
@@ -105,5 +112,13 @@ module.exports = function registerChannel(sd, audio) {
     // Некоторые прошивки присылают нажатие крутилки как keyDown.
     keyDown: press,
     sendToPlugin: (msg) => handlePiMessage(sd, audio, UUID, msg),
+  });
+
+  sd.register(KEY_UUID, {
+    willAppear: setSettings(true),
+    didReceiveSettings: setSettings(true),
+    willDisappear,
+    keyDown: press,
+    sendToPlugin: (msg) => handlePiMessage(sd, audio, KEY_UUID, msg),
   });
 };

@@ -14,6 +14,7 @@
         const app = document.getElementById("app");
         // Не перерисовываем, пока пользователь печатает имя.
         if (document.activeElement?.id === "label") return;
+        const onKey = actionUUID.endsWith(".mute-channel");
 
         const deviceSelect = el("select", { on: { change: (e) => saveSettings({ device: e.target.value }) } }, [
           el("option", { value: "", textContent: "Системное по умолчанию", selected: !s.device }),
@@ -35,9 +36,11 @@
         app.replaceChildren(
           row("Канал", scopeSelect()),
           row("Устройство", deviceSelect),
-          row("Шаг", step),
+          onKey ? "" : row("Шаг", step),
           row("Подпись", label),
-          el("p", { className: "hint", textContent: "Поворот крутилки меняет громкость, нажатие выключает и включает звук." }),
+          el("p", { className: "hint", textContent: onKey
+            ? "Нажатие выключает и включает звук."
+            : "Поворот крутилки меняет громкость, нажатие выключает и включает звук." }),
         );
       },
     };

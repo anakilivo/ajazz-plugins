@@ -13,6 +13,7 @@
       render(s, _devices, apps) {
         // Не перерисовываем, пока пользователь печатает имя.
         if (document.activeElement?.id === "label") return;
+        const onKey = actionUUID.endsWith(".mute-app");
 
         const appSelect = el("select", {
           on: {
@@ -43,7 +44,7 @@
 
         document.getElementById("app").replaceChildren(
           row("Приложение", el("div", { className: "inline" }, [appSelect, refresh])),
-          row("Шаг", step),
+          onKey ? "" : row("Шаг", step),
           row("Подпись", label),
           el("p", { className: "hint", textContent:
             "В списке — приложения, которые сейчас работают со звуком (▶ — играет). " +

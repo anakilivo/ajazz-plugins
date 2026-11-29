@@ -129,6 +129,57 @@ function app({ name, icon: png, volume, muted, running, unset }) {
   return svg(STRIP, head + status + meter({ volume, muted, accent, idle: !running }));
 }
 
+/** Нижняя часть клавиши: крупные проценты или MUTE и подпись. */
+function keyFooter({ value, valueColor, name }) {
+  return `<text x="72" y="106" ${FONT} font-size="28" font-weight="bold" fill="${valueColor}" text-anchor="middle">${value}</text>` +
+    `<text x="72" y="132" ${FONT} font-size="15" fill="${C.dim}" text-anchor="middle">${esc(truncate(name, 14))}</text>`;
+}
+
+function keyValue({ volume, muted, idle = false }) {
+  if (muted) return { value: "MUTE", valueColor: C.mute };
+  if (volume == null) return { value: "ВКЛ", valueColor: idle ? C.dim : C.text };
+  return {
+    value: `${Math.round(volume * 100)}<tspan font-size="16" fill="${C.dim}">%</tspan>`,
+    valueColor: idle ? C.dim : C.text,
+  };
+}
+
+/** Рамка выключенного звука, чтобы состояние читалось издалека. */
+const MUTE_FRAME = `<rect x="2" y="2" width="140" height="140" rx="14" fill="none" stroke="${C.mute}" stroke-width="4"/>`;
+
+/**
+ * Mute канала на клавише.
+ * state: { scope, name, volume (0..1 | null), muted, missing }
+ */
+function channelKey({ scope, name, volume, muted, missing }) {
+  const accent = missing ? C.dim : muted ? C.mute : C[scope];
+  const head = icon(scope, 46, 12, 52, accent, muted);
+  if (missing) {
+    return svg(KEY, head + keyFooter({ value: "—", valueColor: C.dim, name: "Нет устройства" }));
+  }
+  return svg(KEY, (muted ? MUTE_FRAME : "") + head + keyFooter({ ...keyValue({ volume, muted }), name }));
+}
+
+/**
+ * Mute приложения на клавише.
+ * state: { name, icon (PNG base64 | null), volume, muted, running, unset }
+ */
+function appKey({ name, icon: png, volume, muted, running, unset }) {
+  const image = png
+    ? `<image x="44" y="10" width="56" height="56" href="data:image/png;base64,${png}" opacity="${running ? 1 : 0.5}"/>`
+    : `<rect x="48" y="14" width="48" height="48" rx="12" fill="none" stroke="${C.dim}" stroke-width="3"/>`;
+  const slash = muted ? `<path d="M44 10l56 56" stroke="${C.mute}" stroke-width="5" stroke-linecap="round"/>` : "";
+
+  if (unset) {
+    const text = ["Выберите", "в настройках"]
+      .map((l, i) => `<text x="72" y="${98 + i * 20}" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">${l}</text>`)
+      .join("");
+    return svg(KEY, image + text);
+  }
+  return svg(KEY, (muted ? MUTE_FRAME : "") + image + slash +
+    keyFooter({ ...keyValue({ volume, muted, idle: !running }), name }));
+}
+
 /**
  * Выбор устройства. На крутилке — с точками позиции и режимом предпросмотра,
  * на клавише — крупная иконка и имя.
@@ -167,4 +218,4 @@ function device({ scope, name, index, total, preview, onKey }) {
     text + (total > 1 ? dots : ""));
 }
 
-module.exports = { channel, device, app };
+module.exports = { channel, channelKey, device, app, appKey };

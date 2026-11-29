@@ -23,6 +23,28 @@
       "PropertyInspectorPath": "pi/app.html"
     },
     {
+      "UUID": "com.anakilivo.streamdock.mixer.mute-channel",
+      "Name": "Mute канала",
+      "Tooltip": "Нажатие — выключить/включить звук или микрофон. На клавише — громкость и состояние",
+      "Icon": "static/channel.png",
+      "States": [{ "Image": "static/channel.png" }],
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "pi/channel.html"
+    },
+    {
+      "UUID": "com.anakilivo.streamdock.mixer.mute-app",
+      "Name": "Mute приложения",
+      "Tooltip": "Нажатие — выключить/включить звук отдельного приложения. macOS 14.2+",
+      "Icon": "static/app.png",
+      "States": [{ "Image": "static/app.png" }],
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "PropertyInspectorPath": "pi/app.html"
+    },
+    {
       "UUID": "com.anakilivo.streamdock.mixer.device-knob",
       "Name": "Выбор устройства (крутилка)",
       "Tooltip": "Поворот — листать устройства, нажатие — сделать основным",
