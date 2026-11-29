@@ -13,6 +13,9 @@
     const DEFAULTS = { style: "bars", colors: "cover", text: "full", step: 5 };
 
     let socket, piUUID, actionUUID;
+    // Язык — как у Stream Dock: русский для ru, для остальных английский.
+    let lang = "en";
+    const tr = (ru, en) => (lang === "ru" ? ru : en);
     let settings = {};
     let music = null;
 
@@ -52,12 +55,12 @@
     }
 
     function statusText() {
-      if (!music) return "Проверка…";
+      if (!music) return tr("Проверка…", "Checking…");
       switch (music.status) {
-        case "ok": return music.title ? `Играет: ${music.artist ? music.artist + " — " : ""}${music.title}` : "Подключено";
-        case "closed": return "Яндекс Музыка не запущена";
-        case "nodebug": return "Музыка запущена без отладочного порта — нужен перезапуск";
-        default: return "Подключение…";
+        case "ok": return music.title ? `${tr("Играет", "Playing")}: ${music.artist ? music.artist + " — " : ""}${music.title}` : tr("Подключено", "Connected");
+        case "closed": return tr("Яндекс Музыка не запущена", "Yandex Music is not running");
+        case "nodebug": return tr("Музыка запущена без отладочного порта — нужен перезапуск", "Yandex Music is running without the debugging port — restart needed");
+        default: return tr("Подключение…", "Connecting…");
       }
     }
 
@@ -71,40 +74,54 @@
       const children = [];
       if (knob) {
         children.push(
-          row("Волна", select("style", { bars: "Эквалайзер", mirror: "Зеркальная волна", glow: "Светящаяся линия", none: "Без волны" })),
-          row("Цвета", el("div", { className: "inline" }, [
+          row(tr("Волна", "Wave"), select("style", {
+            bars: tr("Эквалайзер", "Equalizer"), mirror: tr("Зеркальная волна", "Mirrored wave"),
+            glow: tr("Светящаяся линия", "Glowing line"), none: tr("Без волны", "No wave"),
+          })),
+          row(tr("Цвета", "Colors"), el("div", { className: "inline" }, [
             el("select", { on: { change: (e) => saveSettings({ colors: e.target.value === "cover" ? "cover" : "#ffcc00" }) } }, [
-              el("option", { value: "cover", textContent: "Из обложки", selected: !custom }),
-              el("option", { value: "custom", textContent: "Свой цвет", selected: custom }),
+              el("option", { value: "cover", textContent: tr("Из обложки", "From cover"), selected: !custom }),
+              el("option", { value: "custom", textContent: tr("Свой цвет", "Custom color"), selected: custom }),
             ]),
             ...(custom ? [el("input", { type: "color", value: colors, on: { change: (e) => saveSettings({ colors: e.target.value }) } })] : []),
           ])),
-          row("Текст", select("text", { full: "Трек и артист", title: "Только трек", none: "Без текста" })),
-          row("Перемотка", select("step", { 2: "2 с за щелчок", 5: "5 с за щелчок", 10: "10 с за щелчок", 15: "15 с за щелчок" })),
-          el("p", { className: "hint", textContent: "Поворот — перемотка, нажатие крутилки — пауза, касание экрана — лайк." }),
+          row(tr("Текст", "Text"), select("text", {
+            full: tr("Трек и артист", "Track and artist"), title: tr("Только трек", "Track only"), none: tr("Без текста", "No text"),
+          })),
+          row(tr("Перемотка", "Seek"), select("step", Object.fromEntries([2, 5, 10, 15].map((n) =>
+            [n, tr(`${n} с за щелчок`, `${n} s per click`)])))),
+          el("p", { className: "hint", textContent: tr(
+            "Поворот — перемотка, нажатие крутилки — пауза, касание экрана — лайк.",
+            "Turn to seek, press the knob to pause, tap the screen to like.") }),
         );
       }
       children.push(
-        row("Музыка", el("div", { className: "inline" }, [
+        row(tr("Музыка", "Music"), el("div", { className: "inline" }, [
           el("span", { className: ok ? "status ok" : "status", textContent: statusText() }),
           ...(music && !ok && music.status !== "connecting"
-            ? [el("button", { type: "button", textContent: music.status === "nodebug" ? "Перезапустить" : "Запустить", on: { click: () => toPlugin({ type: "launch" }) } })]
+            ? [el("button", { type: "button", textContent: music.status === "nodebug" ? tr("Перезапустить", "Restart") : tr("Запустить", "Launch"), on: { click: () => toPlugin({ type: "launch" }) } })]
             : []),
         ])),
-        row("Порт отладки", el("input", {
+        row(tr("Порт отладки", "Debugging port"), el("input", {
           type: "number", min: 1, max: 65535, value: music?.port ?? 9222,
           on: { change: (e) => { toPlugin({ type: "setPort", port: Number(e.target.value) }); e.target.blur(); } },
         })),
-        el("p", { className: "hint", textContent:
+        el("p", { className: "hint", textContent: tr(
           "Плагин управляет Музыкой через отладочный порт: кнопка «Запустить» открывает её с флагом --remote-debugging-port. " +
-          "Волна берёт звук Музыки — при первом запуске macOS спросит разрешение на запись звука." }),
+          "Волна берёт звук Музыки — при первом запуске macOS спросит разрешение на запись звука.",
+          "The plugin controls Yandex Music through its debugging port: “Launch” opens it with the --remote-debugging-port flag. " +
+          "The wave captures the app's audio — on first run macOS asks for audio recording permission.") }),
       );
       document.getElementById("app").replaceChildren(...children);
     }
 
     // Имя функции задано SDK Stream Dock / Elgato.
-    function connectElgatoStreamDeckSocket(port, uuid, registerEvent, _appInfo, actionInfo) {
+    function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actionInfo) {
       piUUID = uuid;
+      try {
+        lang = String(JSON.parse(appInfo)?.application?.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+      } catch {}
+      document.documentElement.lang = lang;
       const info = JSON.parse(actionInfo);
       actionUUID = info.action;
       settings = { ...DEFAULTS, ...(info.payload?.settings || {}) };

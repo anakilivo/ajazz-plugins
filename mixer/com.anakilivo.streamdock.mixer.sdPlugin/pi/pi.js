@@ -5,6 +5,12 @@ let socket, piUUID, actionUUID;
 let settings = {};
 let devices = [];
 let apps = [];
+let lang = "en";
+
+/** Строка на языке Stream Dock: tr("Канал", "Channel"). */
+function tr(ru, en) {
+  return lang === "ru" ? ru : en;
+}
 
 function sendJSON(msg) {
   if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg));
@@ -21,8 +27,12 @@ function requestDevices() {
 }
 
 // Имя функции задано SDK Stream Dock / Elgato.
-function connectElgatoStreamDeckSocket(port, uuid, registerEvent, _appInfo, actionInfo) {
+function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actionInfo) {
   piUUID = uuid;
+  // Язык — как у Stream Dock: русский для ru, для остальных — английский.
+  try {
+    lang = String(JSON.parse(appInfo).application?.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+  } catch {}
   const info = JSON.parse(actionInfo);
   actionUUID = info.action;
   settings = { ...window.PI.defaults, ...(info.payload?.settings || {}) };
@@ -70,7 +80,7 @@ function scopeSelect() {
     value: settings.scope,
     on: { change: (e) => saveSettings({ scope: e.target.value, device: "", devices: [] }) },
   }, [
-    el("option", { value: "output", textContent: "Выход (звук)", selected: settings.scope === "output" }),
-    el("option", { value: "input", textContent: "Вход (микрофон)", selected: settings.scope === "input" }),
+    el("option", { value: "output", textContent: tr("Выход (звук)", "Output (sound)"), selected: settings.scope === "output" }),
+    el("option", { value: "input", textContent: tr("Вход (микрофон)", "Input (microphone)"), selected: settings.scope === "input" }),
   ]);
 }

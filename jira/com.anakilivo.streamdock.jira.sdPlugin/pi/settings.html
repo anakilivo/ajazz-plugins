@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <link rel="stylesheet" href="pi.css">
@@ -10,6 +10,12 @@
     // Property Inspector всех действий Jira-плагина: вход (сайт, email, API-токен).
     let socket, piUUID, actionUUID;
     let auth = null;
+    let lang = "en";
+
+    /** Строка на языке Stream Dock (как tr в plugin/i18n.js). */
+    function tr(ru, en) {
+      return lang === "ru" ? ru : en;
+    }
 
     function sendJSON(msg) {
       if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg));
@@ -35,10 +41,10 @@
     }
 
     function statusText() {
-      if (!auth) return "Проверка…";
-      if (auth.status === "ok") return `Вход выполнен: ${auth.user}`;
-      if (auth.status === "loading") return "Загрузка…";
-      return auth.error || "Нет входа";
+      if (!auth) return tr("Проверка…", "Checking…");
+      if (auth.status === "ok") return tr(`Вход выполнен: ${auth.user}`, `Signed in: ${auth.user}`);
+      if (auth.status === "loading") return tr("Загрузка…", "Loading…");
+      return auth.error || tr("Нет входа", "Signed out");
     }
 
     function render() {
@@ -52,28 +58,31 @@
         id, type, placeholder, value: value || "",
         on: { change: (e) => toPlugin({ type: "setAuth", [id]: e.target.value }) },
       });
-      const token = field("token", "password", auth?.hasToken ? "•••••• (сохранён)" : "API-токен");
+      const token = field("token", "password", auth?.hasToken ? tr("•••••• (сохранён)", "•••••• (saved)") : tr("API-токен", "API token"));
       token.addEventListener("change", () => { token.value = ""; token.blur(); });
 
       const ok = auth?.status === "ok";
       document.getElementById("app").replaceChildren(
-        row("Сайт", field("site", "text", "company.atlassian.net", auth?.site)),
+        row(tr("Сайт", "Site"), field("site", "text", "company.atlassian.net", auth?.site)),
         row("Email", field("email", "text", "you@company.com", auth?.email)),
-        row("Токен", token),
+        row(tr("Токен", "Token"), token),
         row("Jira", el("div", { className: "inline" }, [
           el("span", { className: ok ? "status ok" : "status", textContent: statusText() }),
-          el("button", { type: "button", textContent: "↻", title: "Обновить", on: { click: () => toPlugin({ type: "refresh" }) } }),
+          el("button", { type: "button", textContent: "↻", title: tr("Обновить", "Refresh"), on: { click: () => toPlugin({ type: "refresh" }) } }),
         ])),
-        el("p", { className: "hint", textContent:
-          "API-токен создаётся на id.atlassian.com → Security → API tokens." }),
-        row("Доски", el("input", {
-          id: "filter", type: "text", placeholder: "Поиск доски", value: boardFilter,
+        el("p", { className: "hint", textContent: tr(
+          "API-токен создаётся на id.atlassian.com → Security → API tokens.",
+          "Create an API token at id.atlassian.com → Security → API tokens.") }),
+        row(tr("Доски", "Boards"), el("input", {
+          id: "filter", type: "text", placeholder: tr("Поиск доски", "Search boards"), value: boardFilter,
           on: { input: (e) => { boardFilter = e.target.value; renderBoards(); } },
         })),
         el("div", { id: "boards", className: "list boards" }),
-        el("p", { className: "hint", textContent:
+        el("p", { className: "hint", textContent: tr(
           "Тикеты на вас в активных спринтах отмеченных досок (поиск — по названию доски или ключу проекта, например AQ). Ничего не отмечено — все открытые спринты. " +
-          "Сделанные учитываются только в счётчике «из N»." }),
+          "Сделанные учитываются только в счётчике «из N».",
+          "Issues assigned to you in active sprints of the checked boards (search by board name or project key, e.g. AQ). Nothing checked — all open sprints. " +
+          "Done issues only count towards “of N”.") }),
       );
       renderBoards();
 
@@ -113,15 +122,19 @@
       // Отмеченные — всегда сверху; остальных показываем не больше 50, дальше — поиск.
       const children = [...selected.map((b) => item({ ...(boardList || []).find((x) => x.id === b.id), ...b }, true)),
                         ...others.slice(0, 50).map((b) => item(b, false))];
-      if (others.length > 50) children.push(el("span", { className: "hint", textContent: `…ещё ${others.length - 50}, уточните поиск` }));
-      if (boardsError) children.push(el("span", { className: "hint", textContent: `Не удалось загрузить доски: ${boardsError}` }));
-      else if (boardList === null) children.push(el("span", { className: "hint", textContent: auth?.status === "ok" ? "Загрузка досок…" : "Сначала войдите в Jira" }));
+      if (others.length > 50) children.push(el("span", { className: "hint", textContent: tr(`…ещё ${others.length - 50}, уточните поиск`, `…${others.length - 50} more, refine the search`) }));
+      if (boardsError) children.push(el("span", { className: "hint", textContent: tr(`Не удалось загрузить доски: ${boardsError}`, `Couldn't load boards: ${boardsError}`) }));
+      else if (boardList === null) children.push(el("span", { className: "hint", textContent: auth?.status === "ok" ? tr("Загрузка досок…", "Loading boards…") : tr("Сначала войдите в Jira", "Sign in to Jira first") }));
       container.replaceChildren(...children);
     }
 
     // Имя функции задано SDK Stream Dock / Elgato.
-    function connectElgatoStreamDeckSocket(port, uuid, registerEvent, _appInfo, actionInfo) {
+    function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actionInfo) {
       piUUID = uuid;
+      try {
+        lang = String(JSON.parse(appInfo).application?.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+      } catch {}
+      document.documentElement.lang = lang;
       actionUUID = JSON.parse(actionInfo).action;
       render();
 

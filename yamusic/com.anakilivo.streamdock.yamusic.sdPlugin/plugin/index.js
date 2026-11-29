@@ -1,6 +1,7 @@
 "use strict";
 
 const { StreamDock, log } = require("./sdk");
+const { setLanguage } = require("./i18n");
 const { Music } = require("./music");
 const { Spectrum } = require("./spectrum");
 const { followCover } = require("./cover");
@@ -9,6 +10,7 @@ const registerKeys = require("./actions/keys");
 const { watchInspectors } = require("./actions/common");
 
 const sd = new StreamDock();
+setLanguage(sd.info.application?.language);
 const music = new Music();
 const spectrum = new Spectrum();
 

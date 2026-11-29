@@ -1,0 +1,41 @@
+{
+  "Name": "Yandex Music",
+  "Description": "Yandex Music: cover art, a wave that moves with the music, seeking and player controls",
+  "Category": "Yandex Music",
+  "com.anakilivo.streamdock.yamusic.nowplaying": {
+    "Name": "Now Playing (knob)",
+    "Tooltip": "Cover, track and wave. Turn to seek, press to pause, tap the screen to like"
+  },
+  "com.anakilivo.streamdock.yamusic.cover": {
+    "Name": "Cover",
+    "Tooltip": "Track cover with progress; press to play/pause"
+  },
+  "com.anakilivo.streamdock.yamusic.playpause": {
+    "Name": "Play / Pause",
+    "Tooltip": "Play or pause"
+  },
+  "com.anakilivo.streamdock.yamusic.next": {
+    "Name": "Next Track",
+    "Tooltip": "Next track"
+  },
+  "com.anakilivo.streamdock.yamusic.previous": {
+    "Name": "Previous Track",
+    "Tooltip": "Previous track"
+  },
+  "com.anakilivo.streamdock.yamusic.like": {
+    "Name": "Like",
+    "Tooltip": "Like or unlike the track"
+  },
+  "com.anakilivo.streamdock.yamusic.dislike": {
+    "Name": "Dislike",
+    "Tooltip": "Dislike — the track is skipped"
+  },
+  "com.anakilivo.streamdock.yamusic.shuffle": {
+    "Name": "Shuffle",
+    "Tooltip": "Turn shuffle on or off"
+  },
+  "com.anakilivo.streamdock.yamusic.repeat": {
+    "Name": "Repeat",
+    "Tooltip": "Repeat: off → playlist → one track"
+  }
+}

@@ -2,11 +2,13 @@
 
 const { StreamDock, log } = require("./sdk");
 const { Audio } = require("./audio");
+const { setLanguage } = require("./i18n");
 const registerChannel = require("./actions/channel");
 const registerDevice = require("./actions/device");
 const registerApp = require("./actions/app");
 
 const sd = new StreamDock();
+setLanguage(sd.info.application?.language);
 const audio = new Audio();
 
 registerChannel(sd, audio);

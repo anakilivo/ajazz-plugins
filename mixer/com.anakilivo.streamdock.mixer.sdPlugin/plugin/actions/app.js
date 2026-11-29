@@ -9,6 +9,7 @@
 // может стоять на нескольких крутилках/профилях, и все они показывают одно значение.
 
 const render = require("../render");
+const { tr } = require("../i18n");
 const { createPressGuard, handlePiMessage, paint, forget } = require("./common");
 
 const UUID = "com.anakilivo.streamdock.mixer.app";
@@ -24,7 +25,7 @@ module.exports = function registerApp(sd, audio) {
     const running = audio.findApp(settings.app);
     const level = audio.appLevel(settings.app);
     paint(sd, audio, context, (settings.onKey ? render.appKey : render.app)({
-      name: settings.label || running?.name || settings.appName || "Приложение",
+      name: settings.label || running?.name || settings.appName || tr("Приложение", "App"),
       icon: running?.icon,
       volume: level.volume,
       muted: level.muted,

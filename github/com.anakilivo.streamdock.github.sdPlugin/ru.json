@@ -1,0 +1,17 @@
+{
+  "Name": "GitHub",
+  "Description": "Pull request'ы GitHub: на ревью, мои PR со статусом CI, лента на крутилке",
+  "Category": "GitHub",
+  "com.anakilivo.streamdock.github.review": {
+    "Name": "PR на ревью",
+    "Tooltip": "Сколько PR ждут вашего ревью. Нажатие — открыть список"
+  },
+  "com.anakilivo.streamdock.github.mine": {
+    "Name": "Мои PR",
+    "Tooltip": "Ваши открытые PR и общий статус CI. Нажатие — открыть список"
+  },
+  "com.anakilivo.streamdock.github.feed": {
+    "Name": "Лента PR (крутилка)",
+    "Tooltip": "Поворот — листать PR, нажатие — открыть в браузере"
+  }
+}

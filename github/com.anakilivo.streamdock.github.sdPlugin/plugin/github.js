@@ -18,6 +18,7 @@
 const { execFile } = require("child_process");
 const { EventEmitter } = require("events");
 const { log } = require("./sdk");
+const { tr } = require("./i18n");
 
 const POLL_MS = 60_000;
 const PAGE = 30;
@@ -238,7 +239,7 @@ class GitHub extends EventEmitter {
       signal: AbortSignal.timeout(15_000),
     });
     if (res.status === 401) {
-      const err = new Error("Токен не подходит (401)");
+      const err = new Error(tr("Токен не подходит (401)", "Token rejected (401)"));
       err.auth = true;
       throw err;
     }
@@ -250,7 +251,7 @@ class GitHub extends EventEmitter {
   async fetch() {
     const token = this.settings.token || (await ghToken());
     const source = this.settings.token ? "token" : token ? "gh" : null;
-    if (!token) return this.set({ status: "auth", source: null, user: null, error: "Нет токена: войдите в gh или введите токен" });
+    if (!token) return this.set({ status: "auth", source: null, user: null, error: tr("Нет токена: войдите в gh или введите токен", "No token: run gh auth login or enter a token") });
 
     try {
       // Логин нужен заранее: по нему ищем моё последнее ревью в каждом PR.

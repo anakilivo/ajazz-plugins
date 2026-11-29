@@ -3,6 +3,8 @@
 // SVG клавиш (144×144) и сегмента полосы над крутилкой (176×112).
 // Иконки — Octicons (MIT), 16×16.
 
+const { tr } = require("./i18n");
+
 const KEY = { w: 144, h: 144 };
 const STRIP = { w: 176, h: 112 };
 
@@ -70,7 +72,7 @@ function svg({ w, h }, body, background = true) {
 
 /** Заглушка «нет входа» / «ошибка» для клавиши. */
 function keyProblem(status, label) {
-  const text = status === "auth" ? "Нет входа" : status === "loading" ? "Загрузка…" : "Нет связи";
+  const text = status === "auth" ? tr("Нет входа", "Signed out") : status === "loading" ? tr("Загрузка…", "Loading…") : tr("Нет связи", "Offline");
   const color = status === "loading" ? C.dim : C.pending;
   return svg(KEY, (status === "loading" ? "" : icon("alert", 52, 30, 40, color)) +
     `<text x="72" y="${status === "loading" ? 80 : 98}" ${FONT} font-size="18" fill="${color}" text-anchor="middle">${text}</text>` +
@@ -82,7 +84,7 @@ function keyProblem(status, label) {
  * state: { kind: "review" | "mine", status, count, ci, stale }
  */
 function counter({ kind, status, count, ci, stale }) {
-  const label = kind === "review" ? "на ревью" : "мои PR";
+  const label = kind === "review" ? tr("на ревью", "to review") : tr("мои PR", "my PRs");
   if (status !== "ok") return keyProblem(status, label);
 
   const active = count > 0;
@@ -102,9 +104,9 @@ function counter({ kind, status, count, ci, stale }) {
  * state: { kind, status, item, index, total }
  */
 function feed({ kind, status, item, index, total }) {
-  const title = kind === "review" ? "На ревью" : "Мои PR";
+  const title = kind === "review" ? tr("На ревью", "To review") : tr("Мои PR", "My PRs");
   if (status !== "ok") {
-    const text = status === "auth" ? "Нет входа в GitHub" : status === "loading" ? "Загрузка…" : "Нет связи с GitHub";
+    const text = status === "auth" ? tr("Нет входа в GitHub", "Not signed in") : status === "loading" ? tr("Загрузка…", "Loading…") : tr("Нет связи с GitHub", "GitHub unreachable");
     return svg(STRIP, icon(kind === "review" ? "eye" : "pr", 12, 10, 18, C.dim) +
       `<text x="38" y="25" ${FONT} font-size="14" fill="${C.dim}">${title}</text>` +
       `<text x="88" y="72" ${FONT} font-size="15" fill="${status === "loading" ? C.dim : C.pending}" text-anchor="middle">${text}</text>`);
@@ -112,7 +114,7 @@ function feed({ kind, status, item, index, total }) {
   if (!item) {
     return svg(STRIP, icon(kind === "review" ? "eye" : "pr", 12, 10, 18, C.dim) +
       `<text x="38" y="25" ${FONT} font-size="14" fill="${C.dim}">${title}</text>` +
-      `<text x="88" y="72" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">Нет открытых PR</text>`);
+      `<text x="88" y="72" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">${tr("Нет открытых PR", "No open PRs")}</text>`);
   }
 
   const repo = item.repo.split("/").pop();
@@ -122,7 +124,7 @@ function feed({ kind, status, item, index, total }) {
   const lines = wrap(item.title, 19, 3)
     .map((l, i) => `<text x="10" y="${50 + i * 19}" ${FONT} font-size="15" font-weight="bold" fill="${C.text}">${esc(l)}</text>`)
     .join("");
-  const tag = item.draft ? "черновик · " : item.requested ? "вас просят · " : "";
+  const tag = item.draft ? tr("черновик · ", "draft · ") : item.requested ? tr("вас просят · ", "requested · ") : "";
   const foot = `<text x="10" y="104" ${FONT} font-size="12" fill="${item.requested ? C.review : C.dim}">` +
     `${tag}@${esc(truncate(item.author, 24 - tag.length))}</text>`;
 

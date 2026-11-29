@@ -7,6 +7,7 @@
 // step (шаг в %, только крутилка), label (своё имя).
 
 const render = require("../render");
+const { tr } = require("../i18n");
 const { createPressGuard, handlePiMessage, paint, forget } = require("./common");
 
 const UUID = "com.anakilivo.streamdock.mixer.channel";
@@ -31,7 +32,7 @@ module.exports = function registerChannel(sd, audio) {
     const key = device && `${device.uid}/${settings.scope}`;
     paint(sd, audio, context, (settings.onKey ? render.channelKey : render.channel)({
       scope: settings.scope,
-      name: settings.label || device?.name || "Устройство отключено",
+      name: settings.label || device?.name || tr("Устройство отключено", "Device disconnected"),
       volume: ch?.volume ?? null,
       muted: Boolean(ch?.muted) || softMuted.has(key),
       missing: !device,

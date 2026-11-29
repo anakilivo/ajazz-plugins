@@ -23,33 +23,36 @@
             },
           },
         }, [
-          el("option", { value: "", textContent: "— выберите —", selected: !s.app }),
+          el("option", { value: "", textContent: tr("— выберите —", "— choose —"), selected: !s.app }),
           ...apps.map((a) => el("option", {
             value: a.id, textContent: a.playing ? `▶ ${a.name}` : a.name, selected: a.id === s.app,
           })),
         ]);
         if (s.app && !apps.some((a) => a.id === s.app)) {
-          appSelect.append(el("option", { value: s.app, textContent: `${s.appName || s.app} (не запущено)`, selected: true }));
+          appSelect.append(el("option", { value: s.app, textContent: `${s.appName || s.app} ${tr("(не запущено)", "(not running)")}`, selected: true }));
         }
 
-        const refresh = el("button", { type: "button", textContent: "↻", title: "Обновить список", on: { click: requestDevices } });
+        const refresh = el("button", { type: "button", textContent: "↻", title: tr("Обновить список", "Refresh list"), on: { click: requestDevices } });
 
         const step = el("select", { on: { change: (e) => saveSettings({ step: Number(e.target.value) }) } },
           [1, 2, 5, 10].map((n) => el("option", { value: n, textContent: `${n}%`, selected: Number(s.step) === n })));
 
         const label = el("input", {
-          id: "label", type: "text", value: s.label, placeholder: "Имя приложения",
+          id: "label", type: "text", value: s.label, placeholder: tr("Имя приложения", "App name"),
           on: { change: (e) => saveSettings({ label: e.target.value.trim() }) },
         });
 
         document.getElementById("app").replaceChildren(
-          row("Приложение", el("div", { className: "inline" }, [appSelect, refresh])),
-          onKey ? "" : row("Шаг", step),
-          row("Подпись", label),
-          el("p", { className: "hint", textContent:
+          row(tr("Приложение", "App"), el("div", { className: "inline" }, [appSelect, refresh])),
+          onKey ? "" : row(tr("Шаг", "Step"), step),
+          row(tr("Подпись", "Label"), label),
+          el("p", { className: "hint", textContent: tr(
             "В списке — приложения, которые сейчас работают со звуком (▶ — играет). " +
             "Нет нужного? Включите в нём звук и нажмите ↻. " +
-            "При первом изменении громкости macOS попросит разрешение на запись системного звука." }),
+            "При первом изменении громкости macOS попросит разрешение на запись системного звука.",
+            "The list shows apps that currently use audio (▶ — playing). " +
+            "Missing one? Play some sound in it and press ↻. " +
+            "On the first volume change macOS will ask for permission to record system audio.") }),
         );
       },
     };

@@ -27,9 +27,9 @@
           ])));
 
         document.getElementById("app").replaceChildren(
-          row("Тип", scopeSelect()),
-          row("Устройства", available.length ? list : el("span", { className: "hint", textContent: "Загрузка…" })),
-          el("p", { className: "hint", textContent: "Ничего не отмечено — переключаются все устройства." }),
+          row(tr("Тип", "Type"), scopeSelect()),
+          row(tr("Устройства", "Devices"), available.length ? list : el("span", { className: "hint", textContent: tr("Загрузка…", "Loading…") })),
+          el("p", { className: "hint", textContent: tr("Ничего не отмечено — переключаются все устройства.", "Nothing checked — cycles through all devices.") }),
         );
       },
     };

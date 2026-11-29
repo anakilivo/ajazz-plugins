@@ -2,6 +2,8 @@
 
 // SVG клавиши (144×144) и сегмента полосы над крутилкой (176×112).
 
+const { tr } = require("./i18n");
+
 const KEY = { w: 144, h: 144 };
 const STRIP = { w: 176, h: 112 };
 
@@ -66,7 +68,7 @@ function svg({ w, h }, body, background = true) {
 }
 
 function problemText(status) {
-  return status === "auth" ? "Нет входа" : status === "loading" ? "Загрузка…" : "Нет связи";
+  return status === "auth" ? tr("Нет входа", "Signed out") : status === "loading" ? tr("Загрузка…", "Loading…") : tr("Нет связи", "Offline");
 }
 
 /**
@@ -78,7 +80,7 @@ function sprint({ status, open, total, done, stale }) {
     const color = status === "loading" ? C.dim : C.warn;
     return svg(KEY, taskIcon(16, 16, 28, C.dim) +
       `<text x="72" y="86" ${FONT} font-size="18" fill="${color}" text-anchor="middle">${problemText(status)}</text>` +
-      `<text x="72" y="126" ${FONT} font-size="15" fill="${C.dim}" text-anchor="middle">спринт</text>`);
+      `<text x="72" y="126" ${FONT} font-size="15" fill="${C.dim}" text-anchor="middle">${tr("спринт", "sprint")}</text>`);
   }
 
   const color = open > 0 ? C.text : C.dim;
@@ -88,7 +90,7 @@ function sprint({ status, open, total, done, stale }) {
 
   return svg(KEY, taskIcon(16, 16, 28, C.accent) + staleMark +
     `<text x="72" y="92" ${FONT} font-size="56" font-weight="bold" fill="${color}" text-anchor="middle">${open > 99 ? "99+" : open}</text>` +
-    `<text x="72" y="118" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">из ${total} в спринте</text>` +
+    `<text x="72" y="118" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">${tr(`из ${total} в спринте`, `of ${total} in sprint`)}</text>` +
     `<rect x="16" y="128" width="${barW}" height="6" rx="3" fill="${C.track}"/>` +
     (fill > 0 ? `<rect x="16" y="128" width="${Math.max(fill, 6)}" height="6" rx="3" fill="${C.done[0]}"/>` : ""));
 }
@@ -108,10 +110,10 @@ function lozenge(x, y, category, name) {
  */
 function feed({ status, item, index, total }) {
   if (status !== "ok" || !item) {
-    const text = status !== "ok" ? problemText(status) : "Всё сделано";
+    const text = status !== "ok" ? problemText(status) : tr("Всё сделано", "All done");
     const color = status === "ok" || status === "loading" ? C.dim : C.warn;
     return svg(STRIP, taskIcon(12, 10, 18, C.dim) +
-      `<text x="38" y="25" ${FONT} font-size="14" fill="${C.dim}">Мой спринт</text>` +
+      `<text x="38" y="25" ${FONT} font-size="14" fill="${C.dim}">${tr("Мой спринт", "My sprint")}</text>` +
       `<text x="88" y="72" ${FONT} font-size="16" fill="${color}" text-anchor="middle">${text}</text>`);
   }
 

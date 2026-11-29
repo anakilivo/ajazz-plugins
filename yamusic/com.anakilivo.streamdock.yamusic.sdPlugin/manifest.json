@@ -2,8 +2,8 @@
   "Actions": [
     {
       "UUID": "com.anakilivo.streamdock.yamusic.nowplaying",
-      "Name": "Сейчас играет (крутилка)",
-      "Tooltip": "Обложка, трек и волна. Поворот — перемотка, нажатие — пауза, касание экрана — лайк",
+      "Name": "Now Playing (knob)",
+      "Tooltip": "Cover, track and wave. Turn to seek, press to pause, tap the screen to like",
       "Icon": "static/nowplaying.png",
       "States": [
         {
@@ -19,8 +19,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.cover",
-      "Name": "Обложка",
-      "Tooltip": "Обложка трека с прогрессом; нажатие — пауза/играть",
+      "Name": "Cover",
+      "Tooltip": "Track cover with progress; press to play/pause",
       "Icon": "static/cover.png",
       "States": [
         {
@@ -36,8 +36,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.playpause",
-      "Name": "Пауза / играть",
-      "Tooltip": "Пауза или воспроизведение",
+      "Name": "Play / Pause",
+      "Tooltip": "Play or pause",
       "Icon": "static/playpause.png",
       "States": [
         {
@@ -53,8 +53,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.next",
-      "Name": "Следующий трек",
-      "Tooltip": "Следующий трек",
+      "Name": "Next Track",
+      "Tooltip": "Next track",
       "Icon": "static/next.png",
       "States": [
         {
@@ -70,8 +70,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.previous",
-      "Name": "Предыдущий трек",
-      "Tooltip": "Предыдущий трек",
+      "Name": "Previous Track",
+      "Tooltip": "Previous track",
       "Icon": "static/previous.png",
       "States": [
         {
@@ -87,8 +87,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.like",
-      "Name": "Лайк",
-      "Tooltip": "Поставить или снять лайк",
+      "Name": "Like",
+      "Tooltip": "Like or unlike the track",
       "Icon": "static/like.png",
       "States": [
         {
@@ -104,8 +104,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.dislike",
-      "Name": "Дизлайк",
-      "Tooltip": "Дизлайк — трек пропускается",
+      "Name": "Dislike",
+      "Tooltip": "Dislike — the track is skipped",
       "Icon": "static/dislike.png",
       "States": [
         {
@@ -121,8 +121,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.shuffle",
-      "Name": "Вперемешку",
-      "Tooltip": "Включить или выключить случайный порядок",
+      "Name": "Shuffle",
+      "Tooltip": "Turn shuffle on or off",
       "Icon": "static/shuffle.png",
       "States": [
         {
@@ -138,8 +138,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.yamusic.repeat",
-      "Name": "Повтор",
-      "Tooltip": "Повтор: выкл → список → один трек",
+      "Name": "Repeat",
+      "Tooltip": "Repeat: off → playlist → one track",
       "Icon": "static/repeat.png",
       "States": [
         {
@@ -154,12 +154,12 @@
       "PropertyInspectorPath": "pi/settings.html"
     }
   ],
-  "Name": "Яндекс Музыка",
-  "Description": "Яндекс Музыка: обложка, волна под музыку, перемотка и управление плеером",
+  "Name": "Yandex Music",
+  "Description": "Yandex Music: cover art, a wave that moves with the music, seeking and player controls",
   "Author": "Anakilivo",
   "Version": "0.1.0",
   "Icon": "static/plugin.png",
-  "Category": "Яндекс Музыка",
+  "Category": "Yandex Music",
   "CategoryIcon": "static/plugin.png",
   "SDKVersion": 1,
   "CodePathMac": "plugin/index.js",

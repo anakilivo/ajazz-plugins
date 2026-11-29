@@ -1,0 +1,29 @@
+{
+  "Name": "Audio Mixer",
+  "Description": "Sound and microphone mixer: volume, mute and device switching",
+  "Category": "Audio Mixer",
+  "com.anakilivo.streamdock.mixer.channel": {
+    "Name": "Channel (volume / mute)",
+    "Tooltip": "Turn — volume, press — mute/unmute"
+  },
+  "com.anakilivo.streamdock.mixer.app": {
+    "Name": "App (volume / mute)",
+    "Tooltip": "Volume of a single app: turn — volume, press — mute/unmute. macOS 14.2+"
+  },
+  "com.anakilivo.streamdock.mixer.mute-channel": {
+    "Name": "Channel mute",
+    "Tooltip": "Press — mute/unmute sound or microphone. Shows volume and state"
+  },
+  "com.anakilivo.streamdock.mixer.mute-app": {
+    "Name": "App mute",
+    "Tooltip": "Press — mute/unmute a single app. macOS 14.2+"
+  },
+  "com.anakilivo.streamdock.mixer.device-knob": {
+    "Name": "Device picker (knob)",
+    "Tooltip": "Turn — browse devices, press — make default"
+  },
+  "com.anakilivo.streamdock.mixer.device-key": {
+    "Name": "Next device",
+    "Tooltip": "Press — switch to the next device in the list"
+  }
+}

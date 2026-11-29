@@ -2,8 +2,8 @@
   "Actions": [
     {
       "UUID": "com.anakilivo.streamdock.jira.sprint",
-      "Name": "Мой спринт",
-      "Tooltip": "Сколько ваших тикетов в спринте ещё не сделано. Нажатие — открыть список в Jira",
+      "Name": "My sprint",
+      "Tooltip": "How many of your sprint issues are not done yet. Press to open the list in Jira",
       "Icon": "static/sprint.png",
       "States": [{ "Image": "static/sprint.png" }],
       "Controllers": ["Keypad"],
@@ -13,8 +13,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.jira.feed",
-      "Name": "Тикеты спринта (крутилка)",
-      "Tooltip": "Поворот — листать тикеты со статусом, нажатие или касание экрана — открыть тикет",
+      "Name": "Sprint issues (knob)",
+      "Tooltip": "Rotate to browse issues with their status; press or tap the screen to open the issue",
       "Icon": "static/feed.png",
       "States": [{ "Image": "static/feed.png" }],
       "Controllers": ["Knob"],
@@ -24,7 +24,7 @@
     }
   ],
   "Name": "Jira",
-  "Description": "Ваши тикеты в текущем спринте Jira: счётчик на клавише и лента со статусами на крутилке",
+  "Description": "Your issues in the current Jira sprint: a counter on a key and a feed with statuses on a knob",
   "Author": "Anakilivo",
   "Version": "0.1.0",
   "Icon": "static/plugin.png",

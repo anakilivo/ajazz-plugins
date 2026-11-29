@@ -3,6 +3,8 @@
 // SVG-разметка сегмента сенсорной полосы (под крутилкой) и клавиш.
 // Stream Dock не умеет показывать SVG, поэтому помощник растеризует её в PNG (см. common.paint).
 
+const { tr } = require("./i18n");
+
 const STRIP = { w: 176, h: 112 };
 const KEY = { w: 144, h: 144 };
 
@@ -82,10 +84,10 @@ function channel({ scope, name, volume, muted, missing }) {
 
   if (missing) {
     return svg(STRIP, head +
-      `<text x="88" y="76" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">Нет устройства</text>`);
+      `<text x="88" y="76" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">${tr("Нет устройства", "No device")}</text>`);
   }
   if (volume == null) {
-    const label = muted ? "MUTE" : "Без регулятора";
+    const label = muted ? "MUTE" : tr("Без регулятора", "No volume control");
     return svg(STRIP, head +
       `<text x="88" y="76" ${FONT} font-size="16" fill="${muted ? C.mute : C.dim}" text-anchor="middle">${label}</text>`);
   }
@@ -122,10 +124,10 @@ function app({ name, icon: png, volume, muted, running, unset }) {
 
   if (unset) {
     return svg(STRIP, head +
-      `<text x="88" y="76" ${FONT} font-size="15" fill="${C.dim}" text-anchor="middle">Выберите в настройках</text>`);
+      `<text x="88" y="76" ${FONT} font-size="15" fill="${C.dim}" text-anchor="middle">${tr("Выберите в настройках", "Pick an app in settings")}</text>`);
   }
   const status = running ? "" :
-    `<text x="44" y="44" ${FONT} font-size="11" fill="${C.dim}">не запущено</text>`;
+    `<text x="44" y="44" ${FONT} font-size="11" fill="${C.dim}">${tr("не запущено", "not running")}</text>`;
   return svg(STRIP, head + status + meter({ volume, muted, accent, idle: !running }));
 }
 
@@ -137,7 +139,7 @@ function keyFooter({ value, valueColor, name }) {
 
 function keyValue({ volume, muted, idle = false }) {
   if (muted) return { value: "MUTE", valueColor: C.mute };
-  if (volume == null) return { value: "ВКЛ", valueColor: idle ? C.dim : C.text };
+  if (volume == null) return { value: tr("ВКЛ", "ON"), valueColor: idle ? C.dim : C.text };
   return {
     value: `${Math.round(volume * 100)}<tspan font-size="16" fill="${C.dim}">%</tspan>`,
     valueColor: idle ? C.dim : C.text,
@@ -155,7 +157,7 @@ function channelKey({ scope, name, volume, muted, missing }) {
   const accent = missing ? C.dim : muted ? C.mute : C[scope];
   const head = icon(scope, 46, 12, 52, accent, muted);
   if (missing) {
-    return svg(KEY, head + keyFooter({ value: "—", valueColor: C.dim, name: "Нет устройства" }));
+    return svg(KEY, head + keyFooter({ value: "—", valueColor: C.dim, name: tr("Нет устройства", "No device") }));
   }
   return svg(KEY, (muted ? MUTE_FRAME : "") + head + keyFooter({ ...keyValue({ volume, muted }), name }));
 }
@@ -171,7 +173,7 @@ function appKey({ name, icon: png, volume, muted, running, unset }) {
   const slash = muted ? `<path d="M44 10l56 56" stroke="${C.mute}" stroke-width="5" stroke-linecap="round"/>` : "";
 
   if (unset) {
-    const text = ["Выберите", "в настройках"]
+    const text = tr("Выберите|в настройках", "Pick an app|in settings").split("|")
       .map((l, i) => `<text x="72" y="${98 + i * 20}" ${FONT} font-size="16" fill="${C.dim}" text-anchor="middle">${l}</text>`)
       .join("");
     return svg(KEY, image + text);
@@ -187,7 +189,7 @@ function appKey({ name, icon: png, volume, muted, running, unset }) {
  */
 function device({ scope, name, index, total, preview, onKey }) {
   const accent = C[scope];
-  const title = scope === "output" ? "Выход" : "Вход";
+  const title = scope === "output" ? tr("Выход", "Output") : tr("Вход", "Input");
 
   if (onKey) {
     const lines = wrap(name || "—", 12, 3);
@@ -211,7 +213,7 @@ function device({ scope, name, index, total, preview, onKey }) {
   const frame = preview
     ? `<rect x="1.5" y="1.5" width="173" height="109" rx="8" fill="none" stroke="${accent}" stroke-width="3"/>`
     : "";
-  const hint = preview ? "Нажмите — выбор" : title;
+  const hint = preview ? tr("Нажмите — выбор", "Press to select") : title;
 
   return svg(STRIP, frame + icon(scope, 12, 10, 20, accent, false) +
     `<text x="40" y="26" ${FONT} font-size="14" fill="${preview ? accent : C.dim}">${hint}</text>` +

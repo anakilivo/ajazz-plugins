@@ -1,12 +1,14 @@
 "use strict";
 
 const { StreamDock, log } = require("./sdk");
+const { setLanguage } = require("./i18n");
 const { GitHub } = require("./github");
 const registerCounters = require("./actions/counter");
 const registerFeed = require("./actions/feed");
 const { watchInspectors } = require("./actions/common");
 
 const sd = new StreamDock();
+setLanguage(sd.info.application?.language);
 const github = new GitHub();
 
 registerCounters(sd, github);

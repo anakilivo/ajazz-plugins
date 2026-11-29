@@ -2,11 +2,13 @@
 
 const { StreamDock, log } = require("./sdk");
 const { Jira } = require("./jira");
+const { setLanguage } = require("./i18n");
 const registerSprint = require("./actions/sprint");
 const registerFeed = require("./actions/feed");
 const { watchInspectors } = require("./actions/common");
 
 const sd = new StreamDock();
+setLanguage(sd.info.application?.language);
 const jira = new Jira();
 
 registerSprint(sd, jira);

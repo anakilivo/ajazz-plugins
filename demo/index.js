@@ -12,6 +12,8 @@ const PLUGINS = ["mixer", "github", "jira", "yamusic"];
   const names = process.argv.slice(2).length ? process.argv.slice(2) : PLUGINS;
   for (const name of names) {
     if (!PLUGINS.includes(name)) throw new Error(`неизвестный плагин: ${name}`);
+    // README на русском — и гифки тоже.
+    require(path.join(__dirname, "..", name, `com.anakilivo.streamdock.${name}.sdPlugin`, "plugin", "i18n")).setLanguage("ru");
     const scenario = await require(`./${name}`)();
     const out = path.join(__dirname, "..", name, "docs", "demo.gif");
     const { frames, bytes, width, height } = await build({ out, ...scenario });

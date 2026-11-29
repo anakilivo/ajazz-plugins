@@ -13,6 +13,12 @@
     let socket, piUUID, actionUUID;
     let settings = {};
     let auth = null;
+    let lang = "en";
+
+    /** Строка на языке Stream Dock (application.language): русский для ru, иначе английский. */
+    function tr(ru, en) {
+      return lang === "ru" ? ru : en;
+    }
 
     function sendJSON(msg) {
       if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(msg));
@@ -44,10 +50,10 @@
     }
 
     function authText() {
-      if (!auth) return "Проверка…";
-      if (auth.status === "ok") return `@${auth.user} (${auth.source === "gh" ? "через gh" : "токен"})`;
-      if (auth.status === "loading") return "Загрузка…";
-      return auth.error || "Нет входа";
+      if (!auth) return tr("Проверка…", "Checking…");
+      if (auth.status === "ok") return `@${auth.user} (${auth.source === "gh" ? tr("через gh", "via gh") : tr("токен", "token")})`;
+      if (auth.status === "loading") return tr("Загрузка…", "Loading…");
+      return auth.error || tr("Нет входа", "Signed out");
     }
 
     function render() {
@@ -56,13 +62,14 @@
 
       const rows = [];
       if (actionUUID === FEED) {
-        rows.push(row("Список", el("select", { on: { change: (e) => saveSettings({ source: e.target.value }) } }, [
-          el("option", { value: "review", textContent: "На ревью", selected: settings.source !== "mine" }),
-          el("option", { value: "mine", textContent: "Мои PR", selected: settings.source === "mine" }),
+        rows.push(row(tr("Список", "List"), el("select", { on: { change: (e) => saveSettings({ source: e.target.value }) } }, [
+          el("option", { value: "review", textContent: tr("На ревью", "To review"), selected: settings.source !== "mine" }),
+          el("option", { value: "mine", textContent: tr("Мои PR", "My PRs"), selected: settings.source === "mine" }),
         ])));
         rows.push(el("p", { className: "hint", textContent: settings.source === "mine"
-          ? "Касание экрана или нажатие крутилки — открыть PR."
-          : "Касание экрана — открыть PR. Нажатие крутилки — «посмотрел»: PR скроется до новых коммитов." }));
+          ? tr("Касание экрана или нажатие крутилки — открыть PR.", "Tap the screen or press the knob to open the PR.")
+          : tr("Касание экрана — открыть PR. Нажатие крутилки — «посмотрел»: PR скроется до новых коммитов.",
+            "Tap the screen to open the PR. Press the knob to mark it as seen: it stays hidden until new commits.") }));
       }
 
       const repos = el("textarea", {
@@ -70,46 +77,57 @@
         value: (auth?.repos || []).join("\n"),
         on: { change: (e) => toPlugin({ type: "setRepos", repos: e.target.value.split(/[\s,]+/) }) },
       });
-      rows.push(row("Репозитории", repos));
-      rows.push(el("p", { className: "hint", textContent:
+      rows.push(row(tr("Репозитории", "Repositories"), repos));
+      rows.push(el("p", { className: "hint", textContent: tr(
         "«На ревью» — PR, где вас добавили ревьюером, и все открытые PR этих репозиториев (кроме ваших и черновиков). " +
         "«Мои PR» — только ваши PR в этих репозиториях (пусто — по всему GitHub). " +
-        "По одному в строке: owner/repo или просто организация. Настройка общая для всех действий плагина." }));
+        "По одному в строке: owner/repo или просто организация. Настройка общая для всех действий плагина.",
+        "“To review” — PRs where you are a requested reviewer, plus all open PRs in these repositories (except yours and drafts). " +
+        "“My PRs” — only your PRs in these repositories (empty — all of GitHub). " +
+        "One per line: owner/repo or just an organization. Shared by all actions of the plugin.") }));
 
       if (auth?.hidden) {
-        rows.push(row("Скрыто", el("button", {
-          type: "button", textContent: `Показать скрытые (${auth.hidden})`,
+        rows.push(row(tr("Скрыто", "Hidden"), el("button", {
+          type: "button", textContent: tr(`Показать скрытые (${auth.hidden})`, `Show hidden (${auth.hidden})`),
           on: { click: () => toPlugin({ type: "clearDismissed" }) },
         })));
-        rows.push(el("p", { className: "hint", textContent:
+        rows.push(el("p", { className: "hint", textContent: tr(
           "Скрываются PR, отмеченные «посмотрел», и те, где вы уже оставили ревью на последний коммит. " +
-          "Новые коммиты возвращают PR в список. Кнопка сбрасывает только ручные отметки." }));
+          "Новые коммиты возвращают PR в список. Кнопка сбрасывает только ручные отметки.",
+          "PRs marked as seen, and those you already reviewed at the latest commit, are hidden. " +
+          "New commits bring a PR back. The button only resets manual marks.") }));
       }
 
       const ok = auth?.status === "ok";
       rows.push(row("GitHub", el("div", { className: "inline" }, [
         el("span", { className: ok ? "status ok" : "status", textContent: authText() }),
-        el("button", { type: "button", textContent: "↻", title: "Обновить", on: { click: () => toPlugin({ type: "refresh" }) } }),
+        el("button", { type: "button", textContent: "↻", title: tr("Обновить", "Refresh"), on: { click: () => toPlugin({ type: "refresh" }) } }),
       ])));
 
       const token = el("input", {
-        id: "token", type: "password", placeholder: auth?.hasToken ? "•••••• (сохранён)" : "ghp_… или github_pat_…",
+        id: "token", type: "password", placeholder: auth?.hasToken ? tr("•••••• (сохранён)", "•••••• (saved)") : tr("ghp_… или github_pat_…", "ghp_… or github_pat_…"),
         on: { change: (e) => { toPlugin({ type: "setToken", token: e.target.value }); e.target.value = ""; e.target.blur(); } },
       });
-      rows.push(row("Токен", token));
+      rows.push(row(tr("Токен", "Token"), token));
       if (auth?.hasToken) {
-        rows.push(row("", el("button", { type: "button", textContent: "Удалить токен", on: { click: () => toPlugin({ type: "setToken", token: "" }) } })));
+        rows.push(row("", el("button", { type: "button", textContent: tr("Удалить токен", "Remove token"), on: { click: () => toPlugin({ type: "setToken", token: "" }) } })));
       }
-      rows.push(el("p", { className: "hint", textContent:
+      rows.push(el("p", { className: "hint", textContent: tr(
         "Если установлен GitHub CLI и выполнен gh auth login, токен не нужен. " +
-        "Иначе создайте Personal Access Token (classic: scope repo; fine-grained: Pull requests — read) и вставьте сюда." }));
+        "Иначе создайте Personal Access Token (classic: scope repo; fine-grained: Pull requests — read) и вставьте сюда.",
+        "With GitHub CLI installed and gh auth login done, no token is needed. " +
+        "Otherwise create a Personal Access Token (classic: repo scope; fine-grained: Pull requests — read) and paste it here.") }));
 
       document.getElementById("app").replaceChildren(...rows);
     }
 
     // Имя функции задано SDK Stream Dock / Elgato.
-    function connectElgatoStreamDeckSocket(port, uuid, registerEvent, _appInfo, actionInfo) {
+    function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actionInfo) {
       piUUID = uuid;
+      try {
+        lang = String(JSON.parse(appInfo).application?.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+      } catch {}
+      document.documentElement.lang = lang;
       const info = JSON.parse(actionInfo);
       actionUUID = info.action;
       settings = { ...(info.payload?.settings || {}) };

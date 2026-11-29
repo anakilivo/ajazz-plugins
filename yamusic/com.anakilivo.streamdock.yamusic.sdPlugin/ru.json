@@ -1,0 +1,41 @@
+{
+  "Name": "Яндекс Музыка",
+  "Description": "Яндекс Музыка: обложка, волна под музыку, перемотка и управление плеером",
+  "Category": "Яндекс Музыка",
+  "com.anakilivo.streamdock.yamusic.nowplaying": {
+    "Name": "Сейчас играет (крутилка)",
+    "Tooltip": "Обложка, трек и волна. Поворот — перемотка, нажатие — пауза, касание экрана — лайк"
+  },
+  "com.anakilivo.streamdock.yamusic.cover": {
+    "Name": "Обложка",
+    "Tooltip": "Обложка трека с прогрессом; нажатие — пауза/играть"
+  },
+  "com.anakilivo.streamdock.yamusic.playpause": {
+    "Name": "Пауза / играть",
+    "Tooltip": "Пауза или воспроизведение"
+  },
+  "com.anakilivo.streamdock.yamusic.next": {
+    "Name": "Следующий трек",
+    "Tooltip": "Следующий трек"
+  },
+  "com.anakilivo.streamdock.yamusic.previous": {
+    "Name": "Предыдущий трек",
+    "Tooltip": "Предыдущий трек"
+  },
+  "com.anakilivo.streamdock.yamusic.like": {
+    "Name": "Лайк",
+    "Tooltip": "Поставить или снять лайк"
+  },
+  "com.anakilivo.streamdock.yamusic.dislike": {
+    "Name": "Дизлайк",
+    "Tooltip": "Дизлайк — трек пропускается"
+  },
+  "com.anakilivo.streamdock.yamusic.shuffle": {
+    "Name": "Вперемешку",
+    "Tooltip": "Включить или выключить случайный порядок"
+  },
+  "com.anakilivo.streamdock.yamusic.repeat": {
+    "Name": "Повтор",
+    "Tooltip": "Повтор: выкл → список → один трек"
+  }
+}

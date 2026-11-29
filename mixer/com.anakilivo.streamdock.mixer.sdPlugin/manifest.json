@@ -2,8 +2,8 @@
   "Actions": [
     {
       "UUID": "com.anakilivo.streamdock.mixer.channel",
-      "Name": "Канал (громкость / mute)",
-      "Tooltip": "Поворот — громкость, нажатие — выключить/включить звук",
+      "Name": "Channel (volume / mute)",
+      "Tooltip": "Turn — volume, press — mute/unmute",
       "Icon": "static/channel.png",
       "States": [{ "Image": "static/channel.png" }],
       "Controllers": ["Knob"],
@@ -13,8 +13,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.mixer.app",
-      "Name": "Приложение (громкость / mute)",
-      "Tooltip": "Громкость отдельного приложения: поворот — громкость, нажатие — выключить/включить звук. macOS 14.2+",
+      "Name": "App (volume / mute)",
+      "Tooltip": "Volume of a single app: turn — volume, press — mute/unmute. macOS 14.2+",
       "Icon": "static/app.png",
       "States": [{ "Image": "static/app.png" }],
       "Controllers": ["Knob"],
@@ -24,8 +24,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.mixer.mute-channel",
-      "Name": "Mute канала",
-      "Tooltip": "Нажатие — выключить/включить звук или микрофон. На клавише — громкость и состояние",
+      "Name": "Channel mute",
+      "Tooltip": "Press — mute/unmute sound or microphone. Shows volume and state",
       "Icon": "static/channel.png",
       "States": [{ "Image": "static/channel.png" }],
       "Controllers": ["Keypad"],
@@ -35,8 +35,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.mixer.mute-app",
-      "Name": "Mute приложения",
-      "Tooltip": "Нажатие — выключить/включить звук отдельного приложения. macOS 14.2+",
+      "Name": "App mute",
+      "Tooltip": "Press — mute/unmute a single app. macOS 14.2+",
       "Icon": "static/app.png",
       "States": [{ "Image": "static/app.png" }],
       "Controllers": ["Keypad"],
@@ -46,8 +46,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.mixer.device-knob",
-      "Name": "Выбор устройства (крутилка)",
-      "Tooltip": "Поворот — листать устройства, нажатие — сделать основным",
+      "Name": "Device picker (knob)",
+      "Tooltip": "Turn — browse devices, press — make default",
       "Icon": "static/device.png",
       "States": [{ "Image": "static/device.png" }],
       "Controllers": ["Knob"],
@@ -57,8 +57,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.mixer.device-key",
-      "Name": "Следующее устройство",
-      "Tooltip": "Нажатие — переключить на следующее устройство из списка",
+      "Name": "Next device",
+      "Tooltip": "Press — switch to the next device in the list",
       "Icon": "static/device.png",
       "States": [{ "Image": "static/device.png" }],
       "Controllers": ["Keypad"],
@@ -68,7 +68,7 @@
     }
   ],
   "Name": "Audio Mixer",
-  "Description": "Микшер звука и микрофонов: громкость, mute и переключение устройств",
+  "Description": "Sound and microphone mixer: volume, mute and device switching",
   "Author": "Anakilivo",
   "Version": "0.1.0",
   "Icon": "static/plugin.png",

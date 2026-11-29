@@ -10,6 +10,7 @@
 
 const { EventEmitter } = require("events");
 const { log } = require("./sdk");
+const { tr } = require("./i18n");
 
 const POLL_MS = 60_000;
 const ALL_SPRINTS_JQL = "assignee = currentUser() AND sprint in openSprints() ORDER BY rank";
@@ -151,7 +152,7 @@ class Jira extends EventEmitter {
       signal: AbortSignal.timeout(15_000),
     });
     if (res.status === 401 || res.status === 403) {
-      const err = new Error(`Jira не принимает email/токен (${res.status})`);
+      const err = new Error(tr(`Jira не принимает email/токен (${res.status})`, `Jira rejected the email/token (${res.status})`));
       err.auth = true;
       throw err;
     }
@@ -163,7 +164,7 @@ class Jira extends EventEmitter {
   async fetch() {
     const { site, email, token } = this.settings;
     if (!site || !email || !token) {
-      return this.set({ status: "auth", user: null, error: "Укажите сайт, email и API-токен в настройках" });
+      return this.set({ status: "auth", user: null, error: tr("Укажите сайт, email и API-токен в настройках", "Enter the site, email and API token in settings") });
     }
 
     try {

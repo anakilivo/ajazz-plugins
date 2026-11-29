@@ -2,8 +2,8 @@
   "Actions": [
     {
       "UUID": "com.anakilivo.streamdock.github.review",
-      "Name": "PR на ревью",
-      "Tooltip": "Сколько PR ждут вашего ревью. Нажатие — открыть список",
+      "Name": "PRs to review",
+      "Tooltip": "How many PRs await your review. Press to open the list",
       "Icon": "static/review.png",
       "States": [{ "Image": "static/review.png" }],
       "Controllers": ["Keypad"],
@@ -13,8 +13,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.github.mine",
-      "Name": "Мои PR",
-      "Tooltip": "Ваши открытые PR и общий статус CI. Нажатие — открыть список",
+      "Name": "My PRs",
+      "Tooltip": "Your open PRs and overall CI status. Press to open the list",
       "Icon": "static/mine.png",
       "States": [{ "Image": "static/mine.png" }],
       "Controllers": ["Keypad"],
@@ -24,8 +24,8 @@
     },
     {
       "UUID": "com.anakilivo.streamdock.github.feed",
-      "Name": "Лента PR (крутилка)",
-      "Tooltip": "Поворот — листать PR, нажатие — открыть в браузере",
+      "Name": "PR feed (knob)",
+      "Tooltip": "Rotate to browse PRs, press to open in the browser",
       "Icon": "static/feed.png",
       "States": [{ "Image": "static/feed.png" }],
       "Controllers": ["Knob"],
@@ -35,7 +35,7 @@
     }
   ],
   "Name": "GitHub",
-  "Description": "Pull request'ы GitHub: на ревью, мои PR со статусом CI, лента на крутилке",
+  "Description": "GitHub pull requests: to review, my PRs with CI status, a feed on the knob",
   "Author": "Anakilivo",
   "Version": "0.1.0",
   "Icon": "static/plugin.png",

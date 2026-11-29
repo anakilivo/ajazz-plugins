@@ -16,6 +16,8 @@ const C = {
   warn: "#ffb020",
 };
 
+const { tr } = require("./i18n");
+
 const FONT = `font-family="Helvetica Neue, Helvetica, Arial, sans-serif"`;
 
 const ICONS = {
@@ -94,10 +96,10 @@ function time(seconds) {
 /** Текст вместо плеера: Музыка закрыта / без порта / подключение. */
 function problem(status) {
   return {
-    closed: ["Музыка закрыта", "Нажмите — запустить"],
-    nodebug: ["Нужен перезапуск", "Нажмите — перезапустить"],
-    connecting: ["Подключение…", ""],
-  }[status] || ["Нет данных", ""];
+    closed: [tr("Музыка закрыта", "Music is closed"), tr("Нажмите — запустить", "Press to launch")],
+    nodebug: [tr("Нужен перезапуск", "Restart needed"), tr("Нажмите — перезапустить", "Press to restart")],
+    connecting: [tr("Подключение…", "Connecting…"), ""],
+  }[status] || [tr("Нет данных", "No data"), ""];
 }
 
 // MARK: - Волна
@@ -168,7 +170,7 @@ const WAVES = { bars, mirror, glow };
  */
 function nowPlaying(state, cover, frame, options, t = Date.now()) {
   if (state.status !== "ok" || !state.ready) {
-    const [title, hint] = state.status === "ok" ? ["Ничего не играет", ""] : problem(state.status);
+    const [title, hint] = state.status === "ok" ? [tr("Ничего не играет", "Nothing playing"), ""] : problem(state.status);
     const color = state.status === "connecting" || state.status === "ok" ? C.dim : C.warn;
     return svg(STRIP, icon(state.status === "connecting" || state.status === "ok" ? "music" : "alert", 74, 14, 28, color) +
       `<text x="88" y="70" ${FONT} font-size="15" font-weight="bold" fill="${color}" text-anchor="middle">${esc(title)}</text>` +
@@ -235,10 +237,10 @@ function coverKey(state, cover) {
 /** Клавиша без плеера: две короткие строки. */
 function keyProblem(status) {
   const [line1, line2] = {
-    closed: ["Музыка", "закрыта"],
-    nodebug: ["Нужен", "перезапуск"],
-    connecting: ["Подключение…", ""],
-  }[status] || ["Ничего", "не играет"];
+    closed: [tr("Музыка", "Music"), tr("закрыта", "closed")],
+    nodebug: [tr("Нужен", "Restart"), tr("перезапуск", "needed")],
+    connecting: [tr("Подключение…", "Connecting…"), ""],
+  }[status] || [tr("Ничего", "Nothing"), tr("не играет", "playing")];
   const calm = status === "connecting" || status === "ok";
   const color = calm ? C.dim : C.warn;
   return svg(KEY, icon(calm ? "music" : "alert", 52, 22, 40, color) +
@@ -253,23 +255,23 @@ function controlKey(kind, state) {
   const label = (text, color = C.dim) => `<text x="72" y="126" ${FONT} font-size="15" fill="${color}" text-anchor="middle">${esc(text)}</text>`;
   switch (kind) {
     case "playPause":
-      return svg(KEY, big(state.playing ? "pause" : "play", C.text, { fill: true, width: 0 }) + label(state.playing ? "Пауза" : "Играть"));
+      return svg(KEY, big(state.playing ? "pause" : "play", C.text, { fill: true, width: 0 }) + label(state.playing ? tr("Пауза", "Pause") : tr("Играть", "Play")));
     case "next":
-      return svg(KEY, big("next", C.text, { fill: true, width: 1.5 }) + label("Следующий"));
+      return svg(KEY, big("next", C.text, { fill: true, width: 1.5 }) + label(tr("Следующий", "Next")));
     case "previous":
-      return svg(KEY, big("previous", C.text, { fill: true, width: 1.5 }) + label("Предыдущий"));
+      return svg(KEY, big("previous", C.text, { fill: true, width: 1.5 }) + label(tr("Предыдущий", "Previous")));
     case "like":
-      return svg(KEY, big("heart", state.liked ? C.like : C.text, { fill: Boolean(state.liked) }) + label(state.liked ? "Нравится" : "Лайк", state.liked ? C.like : C.dim));
+      return svg(KEY, big("heart", state.liked ? C.like : C.text, { fill: Boolean(state.liked) }) + label(state.liked ? tr("Нравится", "Liked") : tr("Лайк", "Like"), state.liked ? C.like : C.dim));
     case "dislike":
-      return svg(KEY, big("dislike", state.disliked ? C.accent : C.text) + label("Дизлайк"));
+      return svg(KEY, big("dislike", state.disliked ? C.accent : C.text) + label(tr("Дизлайк", "Dislike")));
     case "shuffle": {
       const on = state.shuffle === true, off = state.shuffle === null;
-      return svg(KEY, big("shuffle", on ? C.accent : off ? C.faint : C.text) + label(off ? "Недоступно" : on ? "Вперемешку" : "По порядку", on ? C.accent : C.dim));
+      return svg(KEY, big("shuffle", on ? C.accent : off ? C.faint : C.text) + label(off ? tr("Недоступно", "Unavailable") : on ? tr("Вперемешку", "Shuffle") : tr("По порядку", "In order"), on ? C.accent : C.dim));
     }
     case "repeat": {
       const mode = state.repeat || "off";
       return svg(KEY, big(mode === "one" ? "repeatOne" : "repeat", mode === "off" ? C.text : C.accent) +
-        label({ off: "Без повтора", all: "Повтор", one: "Один трек" }[mode], mode === "off" ? C.dim : C.accent));
+        label({ off: tr("Без повтора", "Repeat off"), all: tr("Повтор", "Repeat all"), one: tr("Один трек", "Repeat one") }[mode], mode === "off" ? C.dim : C.accent));
     }
   }
   return svg(KEY, "");

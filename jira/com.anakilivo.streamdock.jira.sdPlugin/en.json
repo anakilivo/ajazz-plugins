@@ -1,0 +1,13 @@
+{
+  "Name": "Jira",
+  "Description": "Your issues in the current Jira sprint: a counter on a key and a feed with statuses on a knob",
+  "Category": "Jira",
+  "com.anakilivo.streamdock.jira.sprint": {
+    "Name": "My sprint",
+    "Tooltip": "How many of your sprint issues are not done yet. Press to open the list in Jira"
+  },
+  "com.anakilivo.streamdock.jira.feed": {
+    "Name": "Sprint issues (knob)",
+    "Tooltip": "Rotate to browse issues with their status; press or tap the screen to open the issue"
+  }
+}

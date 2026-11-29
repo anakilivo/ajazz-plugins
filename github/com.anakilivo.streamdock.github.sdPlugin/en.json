@@ -1,0 +1,17 @@
+{
+  "Name": "GitHub",
+  "Description": "GitHub pull requests: to review, my PRs with CI status, a feed on the knob",
+  "Category": "GitHub",
+  "com.anakilivo.streamdock.github.review": {
+    "Name": "PRs to review",
+    "Tooltip": "How many PRs await your review. Press to open the list"
+  },
+  "com.anakilivo.streamdock.github.mine": {
+    "Name": "My PRs",
+    "Tooltip": "Your open PRs and overall CI status. Press to open the list"
+  },
+  "com.anakilivo.streamdock.github.feed": {
+    "Name": "PR feed (knob)",
+    "Tooltip": "Rotate to browse PRs, press to open in the browser"
+  }
+}

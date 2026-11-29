@@ -1,0 +1,29 @@
+{
+  "Name": "Audio Mixer",
+  "Description": "Микшер звука и микрофонов: громкость, mute и переключение устройств",
+  "Category": "Audio Mixer",
+  "com.anakilivo.streamdock.mixer.channel": {
+    "Name": "Канал (громкость / mute)",
+    "Tooltip": "Поворот — громкость, нажатие — выключить/включить звук"
+  },
+  "com.anakilivo.streamdock.mixer.app": {
+    "Name": "Приложение (громкость / mute)",
+    "Tooltip": "Громкость отдельного приложения: поворот — громкость, нажатие — выключить/включить звук. macOS 14.2+"
+  },
+  "com.anakilivo.streamdock.mixer.mute-channel": {
+    "Name": "Mute канала",
+    "Tooltip": "Нажатие — выключить/включить звук или микрофон. На клавише — громкость и состояние"
+  },
+  "com.anakilivo.streamdock.mixer.mute-app": {
+    "Name": "Mute приложения",
+    "Tooltip": "Нажатие — выключить/включить звук отдельного приложения. macOS 14.2+"
+  },
+  "com.anakilivo.streamdock.mixer.device-knob": {
+    "Name": "Выбор устройства (крутилка)",
+    "Tooltip": "Поворот — листать устройства, нажатие — сделать основным"
+  },
+  "com.anakilivo.streamdock.mixer.device-key": {
+    "Name": "Следующее устройство",
+    "Tooltip": "Нажатие — переключить на следующее устройство из списка"
+  }
+}
